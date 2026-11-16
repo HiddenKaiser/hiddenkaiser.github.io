@@ -15,7 +15,18 @@ Both are static sites with no build step. The only outside resource they load is
 | `_sales/` | sales.jackkeuler.com pages: `index.html`, `resume/`, link previews, robots and sitemap |
 | `_archive/` | Retired sites, not served anywhere |
 | `_worker/sales-site/` | The Cloudflare Worker behind sales.jackkeuler.com |
+| `Jack_Keuler_Senior_Software_Engineer_Resume.pdf` | The "Download resume" PDF, printed from the `#resume` view (see below) |
 | `favicon.svg` | Browser tab icon |
+
+### Rebuilding the PDF resume
+
+The PDF is the resume view printed with the `@media print` styles in `index.html` (one Letter page). After editing the resume, start the local server (`python -m http.server 8123`) and run in PowerShell:
+
+```powershell
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD\Jack_Keuler_Senior_Software_Engineer_Resume.pdf" "http://localhost:8123/#resume"
+```
+
+Keep the print bullets un-positioned: positioned or transformed elements are painted after the text, which scrambles the reading order ATS parsers get from the PDF.
 
 Don't add a `.nojekyll` file: GitHub Pages' Jekyll step is what keeps the underscore folders (`_sales/`, `_archive/`, `_worker/`) off jackkeuler.com.
 

@@ -184,6 +184,17 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
 .name .line > span { display: inline-block; animation: rise 1s var(--ease) both; }
 .name .line:nth-child(2) > span { animation-delay: .09s; }
 .name .accent-char { color: var(--accent); }
+.name { font-size: clamp(3.25rem, 9.5vw, 8.75rem); }
+/* Static job title under the name: the first thing a recruiter needs to read. */
+.role { margin-top: 18px; font-family: var(--display); font-variation-settings: "wdth" 85; font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; animation: fadeUp .9s .15s var(--ease) both; }
+.role span { display: block; margin-top: 4px; font-family: var(--mono); font-variation-settings: normal; font-size: var(--step--1); font-weight: 400; letter-spacing: .01em; color: var(--muted); }
+.btn-note { font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--paper) 18%, transparent); }
+/* "Shipped software for" row: names recruiters recognize, set like a logo strip. */
+.shipped { margin-top: clamp(32px, 4vw, 52px); padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; animation: fadeUp .9s .55s var(--ease) both; }
+.shipped-k { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); }
+.shipped-v { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 30px; }
+.shipped-v li { font-family: var(--display); font-variation-settings: "wdth" 80; font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 750; letter-spacing: -0.03em; color: color-mix(in srgb, var(--ink) 72%, var(--paper)); transition: color .2s; }
+.shipped-v li:hover { color: var(--ink); }
 @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
 
 .hero-grid { margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 56px); align-items: end; }
@@ -254,6 +265,39 @@ section.block { padding: clamp(64px, 10vw, 128px) 0 0; }
 .numbers b { display: block; font-family: var(--display); font-variation-settings: "wdth" 75; font-weight: 800; font-size: clamp(2rem, 3.6vw, 2.9rem); letter-spacing: -0.04em; line-height: 1; }
 .numbers span { display: block; margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
 @media (max-width: 960px) { .numbers { grid-template-columns: repeat(2, 1fr); } .numbers > div { border-left: 0; border-top: 1px solid var(--line); } .numbers > div:nth-child(-n+2) { border-top: 0; } .numbers > div:nth-child(even) { border-left: 1px solid var(--line); } .numbers > div:last-child { grid-column: 1 / -1; border-left: 0; } }
+
+/* System design: architecture diagram on a dark panel, decisions underneath */
+.arch { background: var(--ink); color: var(--paper); border-radius: 22px; padding: clamp(18px, 3vw, 32px); overflow: hidden; }
+.arch-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-family: var(--mono); font-size: 12px; color: #9AA1AE; padding-bottom: 16px; border-bottom: 1px solid #2A303A; }
+.arch-head > span:first-child { display: inline-flex; align-items: center; gap: 10px; }
+.arch-scroll { overflow-x: auto; margin: 22px -4px 0; padding: 0 4px 6px; }
+.arch-svg { display: block; width: 100%; min-width: 860px; height: auto; }
+.arch-svg text { font-family: var(--body); }
+.a-node rect, .a-region > rect:first-child { fill: #141920; stroke: #2A303A; stroke-width: 1.5; }
+.a-region > rect:first-child { fill: #10141A; stroke: #3A414D; stroke-dasharray: 6 5; }
+.a-row { fill: #1B212A; stroke: #2A303A; }
+.a-k { font-family: var(--mono) !important; font-size: 11px; letter-spacing: .08em; fill: #9AA1AE; }
+.a-t { font-size: 15px; font-weight: 600; fill: #F3F4F6; }
+.a-s { font-family: var(--mono) !important; font-size: 12px; fill: #9AA1AE; }
+.a-big { font-family: var(--display) !important; font-variation-settings: "wdth" 75; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; fill: var(--accent); }
+.a-acc { fill: var(--accent); }
+.a-wire path { fill: none; stroke: #3A414D; stroke-width: 1.5; }
+.a-flow path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 11; animation: flow .9s linear infinite; }
+.a-failover path { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 4; marker: none; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+.arch-notes { list-style: none; margin: 22px 0 0; padding: 22px 0 0; border-top: 1px solid #2A303A; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 28px; }
+.arch-notes b { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-variation-settings: "wdth" 85; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.arch-notes b::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); }
+.arch-notes span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.5; color: #B7BDC8; }
+.arch-hint { display: none; margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--accent); }
+@media (max-width: 900px) { .arch-hint { display: block; } .arch-scroll { margin-top: 10px; } }
+@media (max-width: 960px) { .arch-notes { grid-template-columns: repeat(2, 1fr); } }
+.brand { white-space: nowrap; }
+.eyebrow { white-space: nowrap; }
+/* Phones: the static title under the name already says the role, so the pill just says "Open to roles". */
+@media (max-width: 520px) { .eyebrow .eb-more { display: none; } }
+@media (max-width: 400px) { .brand > span:last-child { display: none; } }
+@media (max-width: 560px) { .arch-notes { grid-template-columns: 1fr; } }
 
 /* Work */
 .work { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
@@ -432,11 +476,34 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .job li::before { content: ""; position: absolute; left: 0; top: .66em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg) scale(.8); }
 @media (max-width: 720px) { .r-sec { grid-template-columns: 1fr; gap: 10px; } .r-skills div { grid-template-columns: 1fr; gap: 2px; } }
 
+/* Print = the downloadable PDF resume (regenerate it with the command in README.md): one Letter page. */
+@page { size: letter; margin: 0.45in 0.5in; }
 @media print {
-  .nav, footer, .r-actions, .r-status, .timeline, #view-home { display: none !important; }
-  #view-resume { display: block !important; }
-  body { background: #fff; }
-  .sheet { border: 0; box-shadow: none; padding: 0; }
+  .nav, footer, .r-top, .r-actions, .r-status, .timeline, #view-home, .sr { display: none !important; }
+  #view-resume { display: block !important; animation: none !important; }
+  html, body { background: #fff; font-size: 9pt; line-height: 1.32; }
+  .wrap { padding: 0; max-width: none; }
+  .sheet { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+  .sheet-head { display: block; padding-bottom: 8px; }
+  /* normal letter-spacing keeps the space in the name when the PDF is parsed */
+  .sheet-head h2 { font-size: 22pt; letter-spacing: 0; word-spacing: .05em; }
+  .sheet-head .title { margin-top: 2px; font-size: 10.5pt; }
+  .sheet-contact { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; font-size: 9pt; }
+  .r-sec { grid-template-columns: 74px 1fr; gap: 10px; padding: 7px 0; }
+  .r-sec > h3 { font-size: 7.5pt; padding-top: 2px; }
+  .r-sec p { max-width: none; }
+  .r-skills { gap: 1px; }
+  .r-skills div { grid-template-columns: 96px 1fr; font-size: 9pt; }
+  .job { break-inside: avoid; }
+  .job + .job { margin-top: 6px; }
+  .job-head h4 { font-size: 9.8pt; }
+  .job-head .when { font-size: 8.4pt; }
+  .job .org { font-size: 8.8pt; margin-top: 0; }
+  .job ul { margin-top: 2px; gap: 0; }
+  /* Static bullets: positioned or transformed markers are painted after the text,
+     which scrambles the reading order ATS parsers see in the PDF. */
+  .job li { position: static; font-size: 9pt; max-width: none; padding-left: 11px; text-indent: -11px; }
+  .job li::before { position: static; display: inline-block; width: 4.5px; height: 4.5px; margin-right: 6.5px; vertical-align: .18em; border-radius: 1px; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -456,7 +523,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </a>
     <nav class="nav-links" aria-label="Primary">
       <button class="nav-link sec" data-go="work" type="button">Work</button>
-      <button class="nav-link sec" data-go="approach" type="button">How I build</button>
+      <button class="nav-link sec" data-go="system" type="button">System design</button>
       <button class="nav-link sec" data-go="toolkit" type="button">Toolkit</button>
       <button class="nav-link sec" data-go="contact" type="button">Contact</button>
       <a class="nav-link" href="/projects/" target="_blank" rel="noopener" style="text-decoration:none">Projects<span class="sr"> (opens in a new tab)</span></a>
@@ -478,8 +545,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="hero" aria-labelledby="heroName">
     <div class="wrap">
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>
-        <span>Open to roles ·</span>
-        <span class="cycler" id="cycler" aria-live="off">
+        <span>Open to roles</span><span class="eb-more">·</span>
+        <span class="cycler eb-more" id="cycler" aria-live="off">
           <span class="on">Senior Software Engineer</span>
           <span>Full Stack Engineer</span>
           <span>Backend Engineer</span>
@@ -491,15 +558,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <span class="line"><span>Jack</span></span>
         <span class="line"><span>Keuler<span class="accent-char">.</span></span></span>
       </h1>
+      <p class="role">Senior Software Engineer <span>Full stack &amp; distributed systems · TypeScript, Node.js, AWS</span></p>
 
       <div class="hero-grid">
         <div>
           <p class="lede">I build systems that stay up. Five years shipping production software end to end, from <em>TypeScript and Node.js backends</em> and React front ends to multi-region AWS, for Micron, the NFL, Intuit and 68M+ players on a platform I founded.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary" data-go="work" type="button">See the work
+            <a class="btn btn-primary" href="/Jack_Keuler_Senior_Software_Engineer_Resume.pdf" download>Download resume
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="btn-note">PDF</span>
+            </a>
+            <button class="btn btn-ghost" data-go="system" type="button">See the system design
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <a class="btn btn-ghost" href="#resume">Read the resume</a>
           </div>
           <div class="hero-meta">
             <span>Allentown, PA</span>
@@ -529,6 +600,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </div>
         </aside>
       </div>
+
+      <div class="shipped">
+        <span class="shipped-k">Shipped software for</span>
+        <ul class="shipped-v">
+          <li>Micron</li><li>NFL</li><li>Intuit</li><li>MTV</li><li>Twenty One Pilots</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -557,6 +635,122 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div><b>O(1)</b><span>CPU-side animation updates at Micron, down from O(N)</span></div>
         <div><b>25–30%</b><span>production time cut on NFL and Intuit work at Gamefam</span></div>
         <div><b>10+</b><span>person engineering team led at Crystal</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="system" aria-labelledby="systemTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">System design</span>
+        <div>
+          <h2 id="systemTitle">How Crystal served 22.3M requests an hour.</h2>
+          <p>The anti-cheat platform I architected and led: load-balanced Node.js services across multiple AWS regions, every client claim checked on the server, and failover that doesn't wait for a human.</p>
+        </div>
+      </div>
+
+      <div class="arch reveal">
+        <div class="arch-head">
+          <span><span class="dot" aria-hidden="true"></span>crystal-anticheat · architecture</span>
+          <span>2020 – 2023 · founder &amp; lead engineer</span>
+        </div>
+        <p class="arch-hint" aria-hidden="true">Swipe to see the whole system →</p>
+        <div class="arch-scroll">
+          <svg class="arch-svg" viewBox="0 0 1120 470" role="img" aria-labelledby="archSvgTitle archSvgDesc">
+            <title id="archSvgTitle">Crystal Anticheat architecture</title>
+            <desc id="archSvgDesc">Game clients for 1,750+ games and 68M+ players connect through a load balancer to Node.js and Express APIs running in multiple AWS regions with automatic failover between them. Each region validates game state on the server and writes to SQL in transactions. Player telemetry feeds ML anomaly detection; monitoring and alerting drive failover; Stripe, PayPal and Sellix send payment webhooks to the API.</desc>
+            <!-- wires: faint base line, then animated request flow on the hot path -->
+            <g class="a-wire">
+              <path d="M190 235 H250"/>
+              <path d="M400 225 C430 225 430 120 460 120"/>
+              <path d="M400 245 C430 245 430 350 460 350"/>
+              <path d="M800 120 H830 M800 350 H830 M830 80 V380 M830 80 H860 M830 225 H860 M830 380 H860"/>
+            </g>
+            <g class="a-flow">
+              <path d="M190 235 H250"/>
+              <path d="M400 225 C430 225 430 120 460 120"/>
+              <path d="M400 245 C430 245 430 350 460 350"/>
+            </g>
+
+            <!-- clients -->
+            <g class="a-node">
+              <rect x="20" y="170" width="170" height="130" rx="12"/>
+              <text class="a-k" x="38" y="198">CLIENTS</text>
+              <text class="a-t" x="38" y="228">Game clients</text>
+              <text class="a-big" x="38" y="262">1,750+</text>
+              <text class="a-s" x="38" y="284">games · 68M+ players</text>
+            </g>
+
+            <!-- load balancer -->
+            <g class="a-node">
+              <rect x="250" y="190" width="150" height="90" rx="12"/>
+              <text class="a-k" x="266" y="216">EDGE</text>
+              <text class="a-t" x="266" y="244">Load balancer</text>
+              <text class="a-s" x="266" y="266">multi-region routing</text>
+            </g>
+
+            <!-- regions -->
+            <g class="a-region">
+              <rect x="460" y="20" width="340" height="200" rx="14"/>
+              <text class="a-k a-acc" x="478" y="46">AWS REGION A</text>
+              <rect class="a-row" x="478" y="60" width="304" height="44" rx="8"/>
+              <text class="a-t" x="494" y="88">Express API</text>
+              <text class="a-s" x="766" y="88" text-anchor="end">Node.js · JWT auth</text>
+              <rect class="a-row" x="478" y="112" width="304" height="44" rx="8"/>
+              <text class="a-t" x="494" y="140">Server-side state validation</text>
+              <rect class="a-row" x="478" y="164" width="304" height="44" rx="8"/>
+              <text class="a-t" x="494" y="192">SQL</text>
+              <text class="a-s" x="766" y="192" text-anchor="end">transactional writes</text>
+            </g>
+            <g class="a-region">
+              <rect x="460" y="250" width="340" height="200" rx="14"/>
+              <text class="a-k a-acc" x="478" y="276">AWS REGION B</text>
+              <rect class="a-row" x="478" y="290" width="304" height="44" rx="8"/>
+              <text class="a-t" x="494" y="318">Express API</text>
+              <text class="a-s" x="766" y="318" text-anchor="end">Node.js · JWT auth</text>
+              <rect class="a-row" x="478" y="342" width="304" height="44" rx="8"/>
+              <text class="a-t" x="494" y="370">Server-side state validation</text>
+              <rect class="a-row" x="478" y="394" width="304" height="44" rx="8"/>
+              <text class="a-t" x="494" y="422">SQL</text>
+              <text class="a-s" x="766" y="422" text-anchor="end">transactional writes</text>
+            </g>
+            <g class="a-failover">
+              <path d="M630 222 V248"/>
+              <text class="a-s a-acc" x="644" y="240">automatic failover</text>
+            </g>
+
+            <!-- right column -->
+            <g class="a-node">
+              <rect x="860" y="20" width="240" height="120" rx="12"/>
+              <text class="a-k" x="878" y="46">DETECTION</text>
+              <text class="a-t" x="878" y="74">ML anomaly detection</text>
+              <text class="a-s" x="878" y="98">on player telemetry, catching</text>
+              <text class="a-s" x="878" y="118">tampering that rules miss</text>
+            </g>
+            <g class="a-node">
+              <rect x="860" y="165" width="240" height="120" rx="12"/>
+              <text class="a-k" x="878" y="191">OPERATIONS</text>
+              <text class="a-t" x="878" y="219">Monitoring &amp; alerting</text>
+              <text class="a-s" x="878" y="243">triggers failover; incidents</text>
+              <text class="a-s" x="878" y="263">end in a postmortem + RCA</text>
+            </g>
+            <g class="a-node">
+              <rect x="860" y="310" width="240" height="140" rx="12"/>
+              <text class="a-k" x="878" y="336">BILLING</text>
+              <text class="a-t" x="878" y="364">Payment webhooks</text>
+              <text class="a-s" x="878" y="388">Stripe · PayPal · Sellix</text>
+              <text class="a-s" x="878" y="408">Jest: revert protection +</text>
+              <text class="a-s" x="878" y="428">user-flow replay</text>
+            </g>
+          </svg>
+        </div>
+
+        <ul class="arch-notes">
+          <li><b>Never trust the client</b><span>Game state is validated on the server, so a modified client can't talk its way past the checks. ML anomaly detection on player telemetry flags what fixed rules miss.</span></li>
+          <li><b>Fail over without a human</b><span>Load-balanced across multiple AWS regions, with monitoring and alerting wired to automatic failover. Incidents end in a postmortem and a root-cause fix.</span></li>
+          <li><b>Hard to abuse</b><span>JWT and session auth, password hashing, rate limiting and input validation at the API, with SQL transactions keeping writes consistent.</span></li>
+          <li><b>Money paths are tested</b><span>Stripe, PayPal and Sellix billing arrives by webhook, covered by Jest tests for revert protection and replays of real user flows.</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -828,7 +1022,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div>
         <div class="r-actions">
           <a class="btn btn-ghost" href="#home">Back to portfolio</a>
-          <button class="btn btn-primary" type="button" id="copyResume">Copy resume as text</button>
+          <button class="btn btn-ghost" type="button" id="copyResume">Copy as text</button>
+          <a class="btn btn-primary" href="/Jack_Keuler_Senior_Software_Engineer_Resume.pdf" download>Download PDF
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
         <p class="r-status" id="copyStatus" role="status"></p>
       </div>
