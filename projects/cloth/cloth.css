@@ -1,0 +1,27 @@
+/* Cloth demo page. Load after ../base.css and ../demo.css. */
+#sPoints { min-width: 3ch; } #sLinks { min-width: 4ch; } #sFps { min-width: 6ch; } #sMs { min-width: 5ch; }
+
+.stage { background: radial-gradient(ellipse 80% 70% at 50% 35%, #FFFFFF 0%, #F4F5F7 60%, #E9EBEF 100%); }
+#overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.nogl { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--muted); }
+.nogl[hidden] { display: none; }
+#cloth { display: block; width: 100%; aspect-ratio: 1000 / 640; max-height: max(280px, calc(79vh - 165px)); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+#cloth.dragging { cursor: grabbing; }
+#cloth.cut { cursor: crosshair; }
+
+/* Under the hood: deeper technical notes */
+.deep-head { margin-top: 48px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.deep-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-variation-settings: "wdth" 85; }
+.deep-head p { max-width: 52ch; font-size: 14.5px; color: var(--muted); }
+.explain.deep { grid-template-columns: repeat(2, 1fr); }
+.explain .wide { grid-column: 1 / -1; }
+.explain p + p { margin-top: 10px; }
+.steps { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.steps li { counter-increment: step; border-top: 2px solid var(--line); padding-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 11.5px; color: var(--accent-deep); }
+.steps li b { display: block; margin: 2px 0; color: var(--ink); font-weight: 600; }
+@media (max-width: 860px) {
+  .explain.deep { grid-template-columns: 1fr; }
+  .deep-head { display: block; } .deep-head p { margin-top: 8px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}

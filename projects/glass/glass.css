@@ -1,0 +1,5 @@
+/* Glass demo page. Load after ../base.css and ../demo.css. */
+#sShards { min-width: 5ch; } #sFalling { min-width: 4ch; } #sFps { min-width: 6ch; } #sMs { min-width: 5ch; }
+
+.stage { background: #000; }
+#glass { display: block; width: 100%; aspect-ratio: 1000 / 640; max-height: max(280px, calc(79vh - 165px)); touch-action: manipulation; cursor: crosshair; user-select: none; -webkit-user-select: none; }

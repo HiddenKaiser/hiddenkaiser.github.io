@@ -474,12 +474,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .job ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .job li { position: relative; padding-left: 18px; font-size: 14.5px; max-width: 78ch; }
 .job li::before { content: ""; position: absolute; left: 0; top: .66em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg) scale(.8); }
+.job .org a { color: var(--accent-deep); }
+/* HackerRank's embed is a full page; at 1024x1000 its 800x600 certificate canvas sits at (112, 225),
+   with the cookie banner well below it. Render it at that size, scale it to the box (--s, set by script)
+   and crop to the certificate. */
+.cert-frame { --s: .7; position: relative; display: block; margin-top: 14px; max-width: 560px; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--paper); transition: border-color .2s; }
+.cert-frame:hover { border-color: var(--accent); }
+.cert-frame iframe { position: absolute; left: 0; top: 0; width: 1024px; height: 1000px; border: 0; pointer-events: none; transform-origin: 0 0; transform: translate(calc(-112px * var(--s)), calc(-225px * var(--s))) scale(var(--s)); }
 @media (max-width: 720px) { .r-sec { grid-template-columns: 1fr; gap: 10px; } .r-skills div { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Print = the downloadable PDF resume (regenerate it with the command in README.md): one Letter page. */
 @page { size: letter; margin: 0.45in 0.5in; }
 @media print {
-  .nav, footer, .r-top, .r-actions, .r-status, .timeline, #view-home, .sr { display: none !important; }
+  .nav, footer, .r-top, .r-actions, .r-status, .timeline, #view-home, .sr, .cert-frame { display: none !important; }
   #view-resume { display: block !important; animation: none !important; }
   html, body { background: #fff; font-size: 9pt; line-height: 1.32; }
   .wrap { padding: 0; max-width: none; }
@@ -1141,6 +1148,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <p class="org">Engineering at Syracuse University · Syracuse, NY</p>
         </div>
       </section>
+
+      <section class="r-sec">
+        <h3>Certifications</h3>
+        <div class="job">
+          <div class="job-head"><h4>Software Engineer Certificate</h4></div>
+          <p class="org">HackerRank · Problem Solving, SQL, REST API · <a href="https://www.hackerrank.com/certificates/9873c29b9b73" target="_blank" rel="noopener">Verify</a></p>
+          <a class="cert-frame" id="certFrame" href="https://www.hackerrank.com/certificates/9873c29b9b73" target="_blank" rel="noopener" aria-label="View the HackerRank Software Engineer certificate">
+            <iframe data-src="https://www.hackerrank.com/certificates/iframe/9873c29b9b73" title="HackerRank Software Engineer certificate for Jack Keuler" scrolling="no" tabindex="-1"></iframe>
+          </a>
+        </div>
+      </section>
     </article>
   </div>
 </main>
@@ -1178,6 +1196,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var nav = document.getElementById('nav');
   var pendingScroll = null;
 
+  /* ---------- HackerRank certificate: load the third-party frame only once the resume is opened,
+     and keep it scaled to its box (see .cert-frame) ---------- */
+  var certFrame = document.getElementById('certFrame');
+  function loadCert() {
+    var f = certFrame.querySelector('iframe');
+    if (f.src) return;
+    f.src = f.getAttribute('data-src');
+    var fit = function () { if (certFrame.clientWidth) certFrame.style.setProperty('--s', certFrame.clientWidth / 800); };
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(certFrame); else window.addEventListener('resize', fit);
+    fit();
+  }
+
   /* ---------- Routing: #resume shows the resume, anything else the portfolio ---------- */
   function route() {
     var isResume = location.hash === '#resume';
@@ -1189,6 +1219,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     navSwitch.setAttribute('href', isResume ? '#home' : '#resume');
     navSwitchLabel.textContent = isResume ? 'Portfolio' : 'Resume';
     document.querySelectorAll('.nav-link.sec').forEach(function (b) { b.style.visibility = isResume ? 'hidden' : ''; });
+    if (isResume) loadCert();
     if (changed) {
       show.classList.remove('entering'); void show.offsetWidth; show.classList.add('entering');
       if (!pendingScroll) window.scrollTo(0, 0);

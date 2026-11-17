@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Driving Cars | Jack Keuler</title>
+<meta name="description" content="Cars that teach themselves to drive: a population of small neural networks, evolved with a genetic algorithm, learns to lap a procedurally generated track using only distance sensors.">
+<meta name="author" content="Jack Keuler">
+<!-- Template: remove noindex once the demo works, and add the page to /sitemap.xml and the projects grid. -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://jackkeuler.com/projects/ml_car_game/">
+<meta name="theme-color" content="#F3F4F6">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jackkeuler.com/projects/ml_car_game/">
+<meta property="og:site_name" content="jackkeuler.com">
+<meta property="og:title" content="Self-Driving Cars · Jack Keuler">
+<meta property="og:description" content="Watch a population of neural-network drivers evolve until they can lap a track they have never seen.">
+<!-- TODO: replace with a dedicated og-cars.png (1200 × 630) -->
+<meta property="og:image" content="https://jackkeuler.com/og-projects.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Projects by Jack Keuler.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self-Driving Cars · Jack Keuler">
+<meta name="twitter:description" content="Watch a population of neural-network drivers evolve until they can lap a track they have never seen.">
+<meta name="twitter:image" content="https://jackkeuler.com/og-projects.png">
+<meta name="twitter:image:alt" content="Projects by Jack Keuler.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Fonts load without blocking: if fonts.googleapis.com is slow or blocked, the page still renders and its scripts still run. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="car_game.css">
+<!-- Layout this page needs on top of car_game.css. Move into car_game.css when convenient. -->
+<style>
+/* Readout: fixed-width numbers so the toolbar never shifts */
+#sGen { min-width: 4ch; } #sAlive { min-width: 7ch; } #sBest { min-width: 6ch; } #sLap { min-width: 6ch; } #sFps { min-width: 4ch; }
+
+/* Training settings: a second toolbar row of labelled sliders */
+.params { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.param { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; gap: 2px 12px; min-width: 150px; font-size: 13px; color: var(--muted); }
+.param output { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--ink); }
+.param input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 4px 0 0; accent-color: var(--accent); cursor: pointer; }
+.param input[type="number"] { grid-column: 1 / -1; width: 100%; margin-top: 4px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: 12px var(--mono); color: var(--ink); }
+
+/* Stage: the level on the left; the best car's network and the fitness history on the right */
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 280px; }
+.track-view { position: relative; display: grid; place-items: center; padding: 16px; background: #0B0E12; }
+/* The level canvas. Track draws in a square space (track.size × track.size), so the canvas stays square:
+   its width/height attributes set the drawing resolution, and CSS only scales it to fit. */
+#canvas { display: block; width: min(100%, max(280px, calc(79vh - 210px))); height: auto; aspect-ratio: 1 / 1; background: #000; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.side { display: grid; grid-template-rows: 1fr 1fr; border-left: 1px solid var(--line); background: var(--surface); }
+.side figure { position: relative; margin: 0; min-height: 160px; }
+.side figure + figure { border-top: 1px solid var(--line); }
+.side canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.side figcaption { position: absolute; left: 12px; top: 10px; z-index: 1; font-family: var(--mono); font-size: 11.5px; color: var(--muted); pointer-events: none; }
+
+
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { grid-template-rows: none; grid-template-columns: 1fr 1fr; border-left: 0; border-top: 1px solid var(--line); }
+  .side figure + figure { border-top: 0; border-left: 1px solid var(--line); }
+}
+@media (max-width: 520px) { .side { grid-template-columns: 1fr; } .side figure + figure { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Jack Keuler, portfolio home">
+      <span class="brand-mark">JK</span>
+      <span>Jack Keuler</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="/">Portfolio</a>
+      <a class="nav-link" href="/projects/" aria-current="page">Projects</a>
+      <a class="nav-cta" href="/#resume">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="head">
+    <div class="wrap">
+      <a class="back" href="/projects/">← All projects</a>
+      <h1>Self-driving cars<span class="dot">.</span></h1>
+      <p>Every car is driven by a tiny neural network that sees the track only through a handful of distance sensors. Nobody tells them how to drive: each generation the cars that get furthest around a procedurally generated track breed the next, and within a few dozen generations they learn to lap it.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="panel" aria-label="Self-driving car simulation">
+      <!-- Controls: each button flips its own aria-pressed (toggles, seg buttons); the scripts read state from these ids. -->
+      <div class="toolbar">
+        <div class="tools">
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" id="modeTrain" aria-pressed="true">Train</button>
+            <button type="button" id="modeBest" aria-pressed="false">Watch best</button>
+          </div>
+          <div class="seg" role="group" aria-label="Simulation speed">
+            <button type="button" id="speed1" aria-pressed="true">1×</button>
+            <button type="button" id="speed5" aria-pressed="false">5×</button>
+            <button type="button" id="speed20" aria-pressed="false">20×</button>
+          </div>
+          <button type="button" class="toggle" id="paused" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Pause</button>
+          <button type="button" class="toggle" id="showSensors" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Sensors</button>
+          <button type="button" class="toggle" id="bestOnly" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Best car only</button>
+          <button type="button" class="reset" id="newTrack">New track</button>
+          <button type="button" class="reset" id="restart">Restart training</button>
+        </div>
+        <div class="stats" aria-live="off">
+          <span>gen <b id="sGen">0</b></span>
+          <span><b id="sAlive">0 / 0</b> alive</span>
+          <span title="Fitness of the best car so far: fraction of the track covered, plus a bonus for speed"><b id="sBest">0</b> best</span>
+          <span title="Fastest full lap so far"><b id="sLap">–</b> lap</span>
+          <span><b id="sFps">0</b> fps</span>
+        </div>
+      </div>
+
+      <!-- Training settings: changing population, hidden size or sensors needs a restart; mutation applies from the next generation. -->
+      <div class="params">
+        <label class="param">Population <output id="popSizeOut" for="popSize">100</output>
+          <input type="range" id="popSize" min="10" max="500" step="10" value="100">
+        </label>
+        <label class="param">Mutation rate <output id="mutRateOut" for="mutRate">10%</output>
+          <input type="range" id="mutRate" min="0" max="50" step="1" value="10">
+        </label>
+        <label class="param">Sensors per car <output id="rayCountOut" for="rayCount">5</output>
+          <input type="range" id="rayCount" min="3" max="15" step="2" value="5">
+        </label>
+        <label class="param">Hidden neurons <output id="hiddenSizeOut" for="hiddenSize">8</output>
+          <input type="range" id="hiddenSize" min="2" max="32" step="1" value="8">
+        </label>
+        <label class="param">Track seed
+          <input type="number" id="trackSeed" min="0" max="999999" step="1" value="1">
+        </label>
+      </div>
+
+      <div class="stage">
+        <div class="track-view">
+          <!-- The level canvas: level.js draws the current Track into it. The id makes it the global `canvas` that
+               level.js uses. 600 × 600 matches level 1's track.size; resize it when a level's track is bigger. -->
+          <canvas id="canvas" width="600" height="600" role="img" aria-label="Top-down view of a procedurally generated race track with a population of cars learning to drive around it."></canvas>
+        </div>
+        <aside class="side" aria-label="Training details">
+          <figure>
+            <figcaption>best car's network</figcaption>
+            <canvas id="net" role="img" aria-label="The leading car's neural network: sensor inputs on the left, hidden neurons in the middle, steering and throttle outputs on the right."></canvas>
+          </figure>
+          <figure>
+            <figcaption>fitness by generation</figcaption>
+            <canvas id="fitness" role="img" aria-label="Line chart of the best and average fitness for each generation."></canvas>
+          </figure>
+        </aside>
+      </div>
+
+      <div class="hint">
+        <span><b>Click a car</b> to follow it</span>
+        <span><b>Change the seed</b> to test the drivers on a track they've never seen</span>
+        <span>Keys: <kbd>Space</kbd> pause · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> speed · <kbd>S</kbd> sensors · <kbd>B</kbd> best only · <kbd>N</kbd> new track · <kbd>R</kbd> restart</span>
+      </div>
+    </section>
+
+    <section class="explain" aria-label="How it works">
+      <article>
+        <span class="n">01 · Track</span>
+        <h2>A new circuit from a seed</h2>
+        <p>Random points scattered around a circle are sorted by angle, pushed in and out by noise, and joined with a closed spline. The spline is offset to both sides to give the walls, and checkpoints are laid across it at even spacing. The same seed always builds the same track.</p>
+      </article>
+      <article>
+        <span class="n">02 · Sense</span>
+        <h2>Seeing through distance rays</h2>
+        <p>Each car casts a fan of rays and measures how far each one travels before it hits a wall, scaled to <code>0–1</code>. Those distances and the car's speed are all it knows: no map, no racing line, no idea where the next corner is.</p>
+      </article>
+      <article>
+        <span class="n">03 · Think</span>
+        <h2>A tiny neural network</h2>
+        <p>The sensor readings feed a small feed-forward network with one hidden layer. Its two outputs are steering and throttle. The weights start random, so the first generation mostly drives into the nearest wall.</p>
+      </article>
+    </section>
+
+    <div class="deep-head">
+      <h2>Under the hood</h2>
+      <p>How a population of random drivers becomes one that can lap the circuit.</p>
+    </div>
+
+    <section class="explain deep" aria-label="Technical details">
+      <article class="wide">
+        <span class="n">04 · Generation</span>
+        <h2>One generation, in order</h2>
+        <p>Every car in the population runs at the same time, and a generation ends when all of them have crashed or the timer runs out:</p>
+        <ol class="steps">
+          <li><b>Spawn</b>Every car starts on the grid, facing the first checkpoint.</li>
+          <li><b>Sense</b>Each car casts its rays against the track walls.</li>
+          <li><b>Drive</b>The network turns readings into steering and throttle, and the car moves.</li>
+          <li><b>Score</b>Fitness grows with each checkpoint crossed in order; touching a wall ends the run.</li>
+          <li><b>Evolve</b>The best cars are kept, bred and mutated into the next population.</li>
+        </ol>
+      </article>
+
+      <article>
+        <span class="n">05 · Fitness</span>
+        <h2>Rewarding progress, not survival</h2>
+        <p>A car that parks forever would survive forever, so fitness counts checkpoints passed in order, plus a small bonus for reaching them quickly. Cars that stop making progress for too long are removed, so the generation doesn't stall.</p>
+      </article>
+
+      <article>
+        <span class="n">06 · Evolve</span>
+        <h2>A genetic algorithm</h2>
+        <p>The top few cars pass to the next generation unchanged (elitism). The rest are children of two parents picked in proportion to fitness, with each weight taken from one parent or the other, then nudged by random mutation at the chosen rate.</p>
+      </article>
+
+      <article>
+        <span class="n">07 · Collide</span>
+        <h2>Cars against walls</h2>
+        <p>Each car is a rectangle, and the walls are line segments from the spline. Ray hits and crashes both come from segment-intersection tests, only against the wall segments near the car, so the cost stays flat as the track gets longer.</p>
+      </article>
+
+      <article>
+        <span class="n">08 · Generalize</span>
+        <h2>Driving a track it has never seen</h2>
+        <p>A network that only learned one circuit can memorize its corners. Changing the seed mid-training drops the population onto a new track, which shows whether it learned to drive or just learned that lap.</p>
+      </article>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jack Keuler</span>
+    <a href="/projects/">← Back to projects</a>
+  </div>
+</footer>
+
+<script src="vendor/neataptic.js"></script>
+<script type="module" src="level.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+/* Shared by the interactive demo pages (cloth, glass): page header, simulation panel and explainer cards.
+   Load after base.css; each demo adds its own stylesheet for its stage and readout. */
+
+/* Header */
+.head { padding: clamp(28px, 5vw, 56px) 0 clamp(20px, 3vw, 28px); }
+.back { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.back:hover { color: var(--ink); }
+.head h1 { margin-top: 14px; font-size: clamp(2.6rem, 7vw, 5rem); font-variation-settings: "wdth" 75, "opsz" 96; font-weight: 800; letter-spacing: -0.045em; line-height: .9; }
+.head h1 .dot { color: var(--accent); }
+.head p { margin-top: 14px; max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
+
+/* Simulation panel */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 0 rgba(13,16,21,.03), 0 30px 60px -36px rgba(13,16,21,.3); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.seg { display: inline-flex; padding: 3px; background: var(--paper); border-radius: 999px; border: 1px solid var(--line); }
+.seg button { border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; font-size: 13.5px; cursor: pointer; color: var(--muted); transition: background .2s, color .2s; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; cursor: pointer; transition: border-color .2s; }
+.toggle:hover { border-color: var(--ink); }
+.toggle .sw { width: 28px; height: 16px; border-radius: 999px; background: var(--line); position: relative; transition: background .2s; flex: none; }
+.toggle .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .2s var(--ease); }
+.toggle[aria-pressed="true"] .sw { background: var(--accent); }
+.toggle[aria-pressed="true"] .sw::after { transform: translateX(12px); }
+.reset { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); padding: 7px 14px; border-radius: 999px; font-size: 13.5px; cursor: pointer; transition: background .2s, border-color .2s; }
+.reset:hover { background: var(--accent); border-color: var(--accent); }
+.stats { display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); }
+.stats > span { white-space: nowrap; }
+/* fixed-width, right-aligned numbers: the readout never changes size, so the panel never shifts
+   (each demo sets the min-width of its own counters) */
+.stats b { display: inline-block; text-align: right; color: var(--ink); font-weight: 500; }
+
+.stage { position: relative; }
+.hint { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 12px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.hint kbd { font-family: var(--mono); font-size: 11.5px; padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--paper); color: var(--ink); }
+
+/* Explainer */
+.explain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.explain article { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.explain .n { font-family: var(--mono); font-size: 12px; color: var(--accent-deep); }
+.explain h2 { margin-top: 8px; font-size: 1.3rem; font-variation-settings: "wdth" 85; }
+.explain p { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+.explain code { font-family: var(--mono); font-size: 12.5px; background: var(--paper); padding: 1px 5px; border-radius: 5px; color: var(--ink); }
+.origin { margin-top: 16px; padding: 22px; border-radius: var(--radius); background: var(--ink); color: #B7BDC8; font-size: 14.5px; display: grid; grid-template-columns: 160px 1fr; gap: 16px; }
+.origin a { color: var(--paper); text-underline-offset: 3px; }
+.origin a:hover { color: var(--accent); }
+.origin b { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--paper); letter-spacing: .04em; text-transform: uppercase; }
+@media (max-width: 860px) { .explain { grid-template-columns: 1fr; } .origin { grid-template-columns: 1fr; gap: 6px; } }
+
+main { padding-bottom: clamp(56px, 8vw, 96px); }
