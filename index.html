@@ -652,7 +652,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <span class="sec-tag">System design</span>
         <div>
           <h2 id="systemTitle">How Crystal served 22.3M requests an hour.</h2>
-          <p>The anti-cheat platform I architected and led: load-balanced Node.js services across multiple AWS regions, every client claim checked on the server, and failover that doesn't wait for a human.</p>
+          <p>The anti-cheat platform I architected and led: load-balanced Node.js services across multiple AWS regions, every client claim checked on the server, and failover that doesn't wait for a human. ASP.NET MVC handled the people side: remote admin viewing, customer-facing analytics and customer permissions.</p>
         </div>
       </div>
 
@@ -665,12 +665,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="arch-scroll">
           <svg class="arch-svg" viewBox="0 0 1120 470" role="img" aria-labelledby="archSvgTitle archSvgDesc">
             <title id="archSvgTitle">Crystal Anticheat architecture</title>
-            <desc id="archSvgDesc">Game clients for 1,750+ games and 68M+ players connect through a load balancer to Node.js and Express APIs running in multiple AWS regions with automatic failover between them. Each region validates game state on the server and writes to SQL in transactions. Player telemetry feeds ML anomaly detection; monitoring and alerting drive failover; Stripe, PayPal and Sellix send payment webhooks to the API.</desc>
+            <desc id="archSvgDesc">Game clients for 1,750+ games and 68M+ players connect through a load balancer to Node.js and Express APIs running in multiple AWS regions with automatic failover between them. Each region validates game state on the server and writes to SQL in transactions. Player telemetry feeds ML anomaly detection; monitoring and alerting drive failover; Stripe, PayPal and Sellix send payment webhooks to the API. An ASP.NET MVC portal provides remote admin viewing, customer-facing analytics and customer permission management.</desc>
             <!-- wires: faint base line, then animated request flow on the hot path -->
             <g class="a-wire">
               <path d="M190 235 H250"/>
               <path d="M400 225 C430 225 430 120 460 120"/>
               <path d="M400 245 C430 245 430 350 460 350"/>
+              <path d="M260 400 H460"/>
               <path d="M800 120 H830 M800 350 H830 M830 80 V380 M830 80 H860 M830 225 H860 M830 380 H860"/>
             </g>
             <g class="a-flow">
@@ -693,7 +694,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <rect x="250" y="190" width="150" height="90" rx="12"/>
               <text class="a-k" x="266" y="216">EDGE</text>
               <text class="a-t" x="266" y="244">Load balancer</text>
-              <text class="a-s" x="266" y="266">multi-region routing</text>
+              <text class="a-s" x="266" y="266">multi-region</text>
+            </g>
+
+            <!-- admin and customer portal -->
+            <g class="a-node">
+              <rect x="20" y="322" width="240" height="128" rx="12"/>
+              <text class="a-k" x="38" y="348">PORTAL</text>
+              <text class="a-t" x="38" y="374">ASP.NET MVC</text>
+              <text class="a-s" x="38" y="396">remote admin viewing</text>
+              <text class="a-s" x="38" y="415">customer-facing analytics</text>
+              <text class="a-s" x="38" y="434">customer permissions</text>
             </g>
 
             <!-- regions -->
@@ -782,12 +793,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             </div>
             <ul>
               <li>Architected Node.js/Express and SQL services on load-balanced, multi-region AWS serving 22.3M+ requests per hour.</li>
+              <li>Built remote admin viewing, customer-facing analytics and customer permission management in ASP.NET MVC (C#).</li>
               <li>Detected tampering by validating client state server-side and adding ML anomaly detection on player telemetry.</li>
               <li>Built monitoring, alerting and automatic failover; led incident postmortems and root-cause analysis.</li>
               <li>Secured the platform with JWT/session auth, password hashing, rate limiting, input validation and SQL transactions.</li>
               <li>Integrated Stripe, PayPal and Sellix payment webhooks, with Jest tests for revert protection and user-flow replay.</li>
             </ul>
-            <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQL</span><span class="tag">Multi-region AWS</span><span class="tag">ML anomaly detection</span><span class="tag">10+ person team</span></div>
+            <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">ASP.NET MVC</span><span class="tag">SQL</span><span class="tag">Multi-region AWS</span><span class="tag">ML anomaly detection</span><span class="tag">10+ person team</span></div>
           </div>
           <div class="feature-side">
             <div class="feature-big">
@@ -923,7 +935,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </div>
         <div class="kit wide reveal">
           <h3>Frameworks &amp; APIs <small>6 skills</small></h3>
-          <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">ASP.NET</span><span class="chip">REST APIs</span></div>
+          <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">ASP.NET MVC</span><span class="chip">REST APIs</span></div>
         </div>
         <div class="kit reveal">
           <h3>Cloud &amp; DevOps <small>7 skills</small></h3>
@@ -1116,6 +1128,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <p class="org">Crystal Software &amp; Licensing · Remote</p>
             <ul>
               <li>Architected Node.js/Express and SQL services on load-balanced, multi-region AWS serving 22.3M+ requests/hour.</li>
+              <li>Built remote admin viewing, customer-facing analytics, and customer permission management in ASP.NET MVC (C#).</li>
               <li>Led a 10+ person team scaling an anti-cheat platform to 1,750+ games and 68M+ players (60–75% market share).</li>
               <li>Detected tampering by validating client state server-side and adding ML anomaly detection on player telemetry.</li>
               <li>Built monitoring, alerting, and automatic failover; led incident postmortems and root-cause analysis.</li>
@@ -1141,7 +1154,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h3>Technical Skills</h3>
         <div class="r-skills">
           <div><b>Languages</b><span>TypeScript, JavaScript, Python, C#, C++, SQL, Java, Bash</span></div>
-          <div><b>Frameworks</b><span>Node.js, Express, React, Next.js, ASP.NET, REST APIs</span></div>
+          <div><b>Frameworks</b><span>Node.js, Express, React, Next.js, ASP.NET MVC, REST APIs</span></div>
           <div><b>Cloud &amp; DevOps</b><span>AWS, Linux, Docker, GitHub Actions, CI/CD, Load Balancing, Monitoring &amp; Alerting</span></div>
           <div><b>AI &amp; Tools</b><span>OpenAI API, LangChain, Cursor, Claude Code, Git, Jira, Jest, Unity, Unreal Engine</span></div>
         </div>
